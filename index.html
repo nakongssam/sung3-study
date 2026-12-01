@@ -209,7 +209,7 @@ const D={"docs": {"A1": {"id": "A1", "comp": "기본역량", "title": "국토의
 const COMP={A:'기본역량',B:'리더역량',C:'직무역량(토목)'};
 const CC={A:'var(--A)',B:'var(--B)',C:'var(--C)'};
 const N='①②③④⑤';
-let S;try{S=JSON.parse(localStorage.getItem('sung3'))}catch(e){}S=Object.assign({wrong:{},done:{},mock:[],fc:{},hide:false,exam:''},S||{});
+let S;try{S=JSON.parse(localStorage.getItem('sung3'))}catch(e){}S=Object.assign({wrong:{},done:{},mock:[],fc:{},hide:false,exam:''},S||{});if(!S.exam)S.exam='2026-12-05';
 const save=()=>{try{localStorage.setItem('sung3',JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s),M=()=>$('#m');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -344,7 +344,7 @@ M().innerHTML=`<div class="title">암기카드</div><p class="lead">앞면 보�
 <div class="btns" style="justify-content:space-between;margin-top:10px"><button class="btn sm" onclick="FC.i=(FC.i-1+FC.list.length)%FC.list.length;FC.back=false;fc()">‹ 이전</button><button class="btn sm" onclick="FC.i=(FC.i+1)%FC.list.length;FC.back=false;fc()">건너뛰기 ›</button></div>`}
 function judge(k){const f=FC.list[FC.i],key=fkey(f);S.fc[key]=k?Math.min((S.fc[key]||0)+1,3):0;save();
 if(!k){FC.list.splice(Math.min(FC.i+4,FC.list.length),0,f)}FC.i=(FC.i+1)%FC.list.length;FC.back=false;fc()}
-function resetAll(){if(confirm('진도·오답·모의고사·암기 기록을 모두 지울까요?')){try{localStorage.removeItem('sung3')}catch(e){}S={wrong:{},done:{},mock:[],fc:{},hide:false,exam:''};go('home')}}
+function resetAll(){if(confirm('진도·오답·모의고사·암기 기록을 모두 지울까요?')){try{localStorage.removeItem('sung3')}catch(e){}S={wrong:{},done:{},mock:[],fc:{},hide:false,exam:'2026-12-05'};go('home')}}
 go('home');
 </script>
 </body>
